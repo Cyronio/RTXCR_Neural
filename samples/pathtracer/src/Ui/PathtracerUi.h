@@ -222,7 +222,7 @@ struct UIData
     bool                    enableSssTransmission = true;
     float                   sssAnisotropy = 0.0f;
     int                     sssTransmissionBsdfSampleCount = 1;
-    int                     sssTransmissionPerBsdfScatteringSampleCount = 6;// 8; //originally 1
+    int                     sssTransmissionPerBsdfScatteringSampleCount = 8;// 8; //originally 1
     bool                    enableSingleScatteringDiffusionProfileCorrection = false;
     // SSS Specular Reflection
     bool                    enableSssMicrofacet = true;
