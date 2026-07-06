@@ -415,6 +415,16 @@ float3 EvaluateNeuralBig(float features[INPUT_COUNT])
     return float3(output[0], output[1], output[2]);
 }
 
+float3 EvaluateNeuralTiny(float features[INPUT_COUNT])
+{
+    float hidden1[HIDDEN_COUNT_1];
+    EvaluateHiddenLayer1(features, hidden1);
+    float output[OUTPUT_COUNT];
+    EvaluateNeuralOutputLayer(hidden1, output);
+
+    return float3(output[0], output[1], output[2]);
+}
+
 float3 heatMap(float difference)
 {
     
