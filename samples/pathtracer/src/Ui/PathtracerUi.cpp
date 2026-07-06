@@ -937,6 +937,12 @@ void PathtracerUI::buildUI(void)
             updateAccum |= ImGui::SliderFloat("Max Sample Radius", &m_ui.maxSampleRadius, 0.0f, 64.0f);
 
             updateAccum |= ImGui::Checkbox("Enable SSS Transmission", &m_ui.enableSssTransmission);
+            updateAccum |= ImGui::Checkbox("Enable Neural Rendering", & m_ui.enableNeuralRendering);
+            if (m_ui.enableNeuralRendering) {
+                updateAccum |= ImGui::Combo("Network Architecture", (int*)&m_ui.network, m_ui.networkSettings);
+                updateAccum |= ImGui::Checkbox("Show Heatmap", &m_ui.heatMap);
+            }
+            updateAccum |= ImGui::Checkbox("Collect Training Data", & m_ui.collectTrainingData);
             if (m_ui.enableSssTransmission)
             {
                 if (ImGui::CollapsingHeader("SSS Transmission:", ImGuiTreeNodeFlags_DefaultOpen))

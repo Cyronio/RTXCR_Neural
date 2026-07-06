@@ -192,6 +192,13 @@ struct UIData
     bool                    enableSssMaterialOverride = false;
     bool                    useMaterialSpecularAlbedoAsSssTransmission = false;
     bool                    useMaterialDiffuseAlbedoAsSssTransmission = true;
+    //Neural Rendering
+    bool                    enableNeuralRendering = false;
+    bool                    collectTrainingData = false;
+    NetworkArchitecture     network = NetworkArchitecture::Small;
+    const char* const       networkSettings = "31->64->64->3\0"
+                                                "31->128->128->128->3\0";
+    bool                    heatMap = false;
     SssScatteringColorPreset sssPreset = SssScatteringColorPreset::Custom;
     const char* const       sssPresetStrings = "Custom\0"
                                                "Marble\0"
@@ -215,7 +222,7 @@ struct UIData
     bool                    enableSssTransmission = true;
     float                   sssAnisotropy = 0.0f;
     int                     sssTransmissionBsdfSampleCount = 1;
-    int                     sssTransmissionPerBsdfScatteringSampleCount = 1;
+    int                     sssTransmissionPerBsdfScatteringSampleCount = 6;// 8; //originally 1
     bool                    enableSingleScatteringDiffusionProfileCorrection = false;
     // SSS Specular Reflection
     bool                    enableSssMicrofacet = true;

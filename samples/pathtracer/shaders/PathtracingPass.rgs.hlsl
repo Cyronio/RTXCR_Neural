@@ -25,10 +25,16 @@
 #include "sampling.hlsli"
 #include "debug.hlsli"
 
+
+
 #define RUSSIAN_ROULETTE_BOUNCES_MIN    3
 
 // 1~3 are other material lobes defined in bsdf.hlsli
 #define HAIR_TYPE                       4
+
+
+
+
 
 float3 calculateSkyValue(const float3 direction, const bool isProcedural)
 {
@@ -511,6 +517,7 @@ void RayGen()
                         // Replace diffuse with SSS color
                         material.diffuseAlbedo = material.subsurfaceParams.transmissionColor;
 
+                        //this should be the location to insert neural shader TODO
                         radiance = evaluateSubsurfaceNEE(
                             material,
                             geometry,
@@ -524,6 +531,51 @@ void RayGen()
                             vertexBuffer,
                             rngState);
 
+                        /*struct TrainingSample {
+    //input data
+    float3 diffuseAlbedo;
+    float3 specularF0;
+    float3 transmissionColor;
+    float3 scatteringColor;
+    float scale;
+    float anisotropy;
+    float3 shadingNormal;
+    float3 faceNormal;
+    float3 hitPos;
+    float3 viewVector;
+    float maxRadius;
+
+    //output data
+    float3 radiance;
+};
+                        //new: data capture path
+                        uint index;
+
+                        InterlockedAdd(TrainingCounterBuffer[0], 1, index);
+                        TrainingSample ts;
+                        ts.diffuseAlbedo = material.diffuseAlbedo;
+                        ts.specularF0 = material.specularF0;
+                        ts.roughness = material.roughness;
+                        ts.transmissionColor = material.subsurfaceParams.transmissionColor;
+                        ts.scatteringColor = material.subsurfaceParams.scatteringColor;
+                        ts.scale = material.subsurfaceParams.scale;
+                        ts.anisotropy = material.subsurfaceParams.anisotropy;
+                        ts.shadingNormal = material.shadingNormal;
+                        ts.geometryNormal = material.geometryNormal;
+                        ts.viewVector = viewVector;
+                        ts.hitPos = hitPos;
+                        ts.maxRadius = maxRadius;
+                        ts.radiance = radiance;
+
+                        if (index < 100000) {
+                            TrainingBuffer[index] = ts;
+                        }
+                        
+                        */
+                        
+
+                        //radiance = float3(255.0f, 0.0f, 0.0f); // debug -> red where sss is calculated
+                        
                         // Only do SSS sampling once for every path
                         isSssPath = true;
                     }

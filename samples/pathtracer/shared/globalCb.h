@@ -98,6 +98,12 @@ struct GlobalConstants
     float3 sssTransmissionColor;
     uint enableSingleScatteringDiffusionProfileCorrection;
 
+    //Neural Render Path
+    uint enableNeuralRendering;
+    uint collectTrainingData;
+    NetworkArchitecture networkArchitecture;
+    uint heatMap;
+
     // SSS - Specular
     uint enableSssMicrofacet;
     float sssSpecularWeight;

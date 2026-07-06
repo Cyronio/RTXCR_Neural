@@ -7,6 +7,8 @@
  * distribution of this software and related documentation without an express
  * license agreement from NVIDIA CORPORATION is strictly prohibited.
  */
+#include <iostream>
+#include <fstream>
 
 #include <nvrhi/utils.h>
 #include <donut/app/ApplicationBase.h>
@@ -22,6 +24,9 @@ using namespace donut::math;
 #include "../../shaders/payloads.h"
 
 #include "PathTracingPass.h"
+
+static const bool TRAINING = false;
+bool DATA_WRITTEN = false;
 
 PathTracingPass::PathTracingPass(nvrhi::IDevice* const device,
                                  std::shared_ptr<donut::engine::ShaderFactory> shaderFactory,
@@ -56,7 +61,11 @@ void PathTracingPass::createRayTracingBindingLayout()
         nvrhi::BindingLayoutItem::StructuredBuffer_SRV(5), // Instance Mask for Morph Target
         nvrhi::BindingLayoutItem::Sampler(0),
         nvrhi::BindingLayoutItem::Texture_UAV(0), // path tracer output
-        nvrhi::BindingLayoutItem::TypedBuffer_UAV(RTXCR_NVAPI_SHADER_EXT_SLOT), // for nvidia extensions
+        nvrhi::BindingLayoutItem::TypedBuffer_UAV(RTXCR_NVAPI_SHADER_EXT_SLOT), // for nvidia extensions //CM: == slot 10
+
+        //new: data capture path
+        nvrhi::BindingLayoutItem::StructuredBuffer_UAV(6), //presumably free slots
+        nvrhi::BindingLayoutItem::StructuredBuffer_UAV(7)
     };
 
     m_bindingLayout = m_device->createBindingLayout(bindingLayoutDesc);
@@ -173,6 +182,9 @@ void PathTracingPass::Dispatch(
     const dm::uint2 renderSize,
     const bool isEnvMapUpdated)
 {
+    
+
+
     if (m_accelerationStructure->IsRebuildAS() || dm::any(m_renderSize != renderSize) || isEnvMapUpdated)
     {
         m_device->waitForIdle();
@@ -190,6 +202,9 @@ void PathTracingPass::Dispatch(
             nvrhi::BindingSetItem::Sampler(0, pathTracingSampler),
             nvrhi::BindingSetItem::Texture_UAV(0, renderTargets.pathTracerOutputTexture),
             nvrhi::BindingSetItem::TypedBuffer_UAV(RTXCR_NVAPI_SHADER_EXT_SLOT, nullptr), // for nvidia extensions
+
+            nvrhi::BindingSetItem::StructuredBuffer_UAV(6, renderTargets.trainingBuffer),
+            nvrhi::BindingSetItem::StructuredBuffer_UAV(7, renderTargets.trainingCounterBuffer),
         };
 
         m_bindingSet = m_device->createBindingSet(bindingSetDesc, m_bindingLayout);
@@ -197,10 +212,87 @@ void PathTracingPass::Dispatch(
         m_renderSize = renderSize;
     }
 
+    //uint32_t zero = 0;
+    //commandList->writeBuffer(renderTargets.trainingCounterBuffer, &zero, sizeof(uint32_t));
+
     ++m_accumulatedFrameCount;
     if (IsAccumulationReset())
     {
         m_accumulatedFrameCount = 1;
+    }
+
+    //if (TRAINING && !DATA_WRITTEN && m_accumulatedFrameCount > 250 && m_accumulatedFrameCount < 300) {
+    if (m_ui.collectTrainingData) {// && !DATA_WRITTEN) {
+
+        std::cout << "HUHU\n\n";
+        commandList->copyBuffer(renderTargets.trainingReadBuffer, 0, renderTargets.trainingBuffer, 0, sizeof(TrainingSampleInformed)*100000);
+        commandList->copyBuffer(renderTargets.trainingCounterReadBuffer, 0, renderTargets.trainingCounterBuffer, 0, sizeof(uint32_t));
+        //new: data capture path
+        uint32_t* counter = (uint32_t*)m_device->mapBuffer(renderTargets.trainingCounterReadBuffer, nvrhi::CpuAccessMode::Read);
+        TrainingSampleInformed* sample = (TrainingSampleInformed*)m_device->mapBuffer(renderTargets.trainingReadBuffer, nvrhi::CpuAccessMode::Read);
+        //std::ofstream file("sss_dataInformed.csv", std::ios_base::app);
+        //file << "diffuseAlbedo.r, diffuseAlbedo.g, diffuseAlbedo.b, specularF0.r, specularF0.g, specularF0.b, roughness, transmissionColor.r, transmissionColor.g, transmissionColor.b, scatteringColor.r, scatteringColor.g, scatteringColor.b, scale, anisotropy, shadingNormal.x, shadingNormal.y, shadingNormal.z, geometryNormal.x, geometryNormal.y, geometryNormal.z, viewVector.x, viewVector.y, viewVector.z, hitPos.x, hitPos.y, hitPos.z, maxRadius, radiance.r, radiance.g, radiance.b" << std::endl;
+        //file.close();
+        if (counter && sample) {
+            uint32_t sample_count = counter[0];
+            
+            //file << "SUCCESS!" << std::endl;
+            //file << "SampleCount = " << sample_count << std::endl;
+            if (sample_count > 0) {
+                std::ofstream file("sss_dataInformed8SamplesNeo2.csv", std::ios_base::app);
+                
+                for (uint32_t i = 0; i < (sample_count > 100000 ? 100000 : sample_count); i++) {
+                    file <<
+                        sample[i].thickness << "," <<
+                        sample[i].log_thickness << "," <<
+                        sample[i].cosShadeNormalFront << "," <<
+                        sample[i].cosGeoNormalFront << "," <<
+                        sample[i].cosShadeNormalBack << "," <<
+                        sample[i].cosGeoNormalBack << "," <<
+                        sample[i].anisotropy_g << "," <<
+                        //sample[i].boundaryLightValid << "," <<
+                        sample[i].sigma_t_r_thickness << "," <<
+                        sample[i].sigma_t_g_thickness << "," <<
+                        sample[i].sigma_t_b_thickness << "," <<
+                        sample[i].albedo_r << "," <<
+                        sample[i].albedo_g << "," <<
+                        sample[i].albedo_b << "," <<
+                        sample[i].sigma_t_r << "," <<
+                        sample[i].sigma_t_g << "," <<
+                        sample[i].sigma_t_b << "," <<
+                        sample[i].sigma_s_r << "," <<
+                        sample[i].sigma_s_g << "," <<
+                        sample[i].sigma_s_b << "," <<
+                        sample[i].refRayDir_x << "," <<
+                        sample[i].refRayDir_y << "," <<
+                        sample[i].refRayDir_z << "," <<
+                        sample[i].FrontBackShadeNormal << "," <<
+                        sample[i].FrontBackGeoNormal << "," <<
+                        sample[i].BackShadingBoundary << "," <<
+                        sample[i].boundaryLightLuminance << "," <<
+                        sample[i].logLuminance << "," <<
+                        sample[i].boundaryVisibilityLuminance << "," <<
+                        sample[i].scale << "," <<
+                        sample[i].luminanceTransmission << "," <<
+                        sample[i].luminanceScattering << "," <<
+                        sample[i].radiance_r << "," <<
+                        sample[i].radiance_g << "," <<
+                        sample[i].radiance_b << 
+                        std::endl;
+
+
+                }
+                m_ui.collectTrainingData = false;
+                file.close();
+            }
+            
+            
+            m_device->unmapBuffer(renderTargets.trainingReadBuffer);
+            m_device->unmapBuffer(renderTargets.trainingCounterReadBuffer);
+        }
+        else {
+            std::cout << "FAILURE!" << std::endl;
+        }
     }
 
     // Bind Denoiser resources
@@ -246,4 +338,6 @@ void PathTracingPass::Dispatch(
     commandList->dispatchRays(args);
 
     m_resetAccumulation = false;
+
+    
 }

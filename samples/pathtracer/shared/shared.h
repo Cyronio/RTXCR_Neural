@@ -105,3 +105,73 @@ struct MorphTargetConstants
     float prevLerpWeight;
     float pad0;
 };
+
+//data capture path
+
+//naive Feature Set
+struct TrainingSample {
+    //input data
+    float3 diffuseAlbedo;
+    float3 specularF0;
+    float roughness;
+    float3 transmissionColor;
+    float3 scatteringColor;
+    float scale;
+    float anisotropy;
+    float3 shadingNormal;
+    float3 geometryNormal;
+    float3 viewVector;
+    float3 hitPos;
+    float maxRadius;
+
+    //output data
+    float3 radiance;
+};
+
+//informed feature set
+struct TrainingSampleInformed {
+    float thickness;
+    float log_thickness;
+    float cosShadeNormalFront;
+    float cosGeoNormalFront;
+    float cosShadeNormalBack;
+    float cosGeoNormalBack;
+    float anisotropy_g;
+    //bool boundaryLightValid;
+    float sigma_t_r_thickness;
+    float sigma_t_g_thickness;
+    float sigma_t_b_thickness;
+    float albedo_r;
+    float albedo_g;
+    float albedo_b;
+    float sigma_t_r;
+    float sigma_t_g;
+    float sigma_t_b;
+    float sigma_s_r;
+    float sigma_s_g;
+    float sigma_s_b;
+    float refRayDir_x;
+    float refRayDir_y;
+    float refRayDir_z;
+    float FrontBackShadeNormal;
+    float FrontBackGeoNormal;
+    float BackShadingBoundary;
+    float boundaryLightLuminance;
+    float logLuminance;
+    float boundaryVisibilityLuminance;
+    float scale;
+    float luminanceTransmission;
+    float luminanceScattering;
+
+    //output
+    float radiance_r;
+    float radiance_g;
+    float radiance_b;
+};
+
+enum class NetworkArchitecture : uint32_t
+{
+    Small = 0,
+    Big = 1,
+};
+

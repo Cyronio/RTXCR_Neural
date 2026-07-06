@@ -638,6 +638,11 @@ void SampleRenderer::updateConstantBuffers()
     globalConstants.useMaterialSpecularAlbedoAsSssTransmission = m_ui.useMaterialSpecularAlbedoAsSssTransmission;
     globalConstants.useMaterialDiffuseAlbedoAsSssTransmission = m_ui.useMaterialDiffuseAlbedoAsSssTransmission;
     globalConstants.enableSssTransmission = m_ui.enableSssTransmission;
+
+    //Neural render path
+    globalConstants.enableNeuralRendering = m_ui.enableNeuralRendering;
+    globalConstants.collectTrainingData = m_ui.collectTrainingData;
+    globalConstants.networkArchitecture = m_ui.network;
     // Values are from Henrik Wann Jensen, Stephen R. Marschner, Marc Levoy, and
     // Pat Hanrahan. A Practical Model for Subsurface Light Transport. Proceedings
     // of SIGGRAPH 2001, pages 511-518.

@@ -44,6 +44,37 @@ void ResourceManager::CreateBuffers()
 
     m_pathTracerResources.lightConstantsBuffer = m_device->createBuffer(nvrhi::utils::CreateVolatileConstantBufferDesc(
         sizeof(LightingConstants), "LightingConstants", donut::engine::c_MaxRenderPassConstantBufferVersions));
+
+    //new: data capture path
+    m_pathTracerResources.trainingBuffer = createBuffer(sizeof(TrainingSampleInformed) * 100000, sizeof(TrainingSampleInformed), "TrainingBuffer", true, false);
+    m_pathTracerResources.trainingCounterBuffer = createBuffer(sizeof(uint32_t), sizeof(uint32_t), "TrainingCounterBuffer", true, false);
+
+    
+    //m_pathTracerResources.trainingReadBuffer = createBuffer(sizeof(TrainingSample) * 100000, sizeof(TrainingSample), "TrainingReadBuffer", false, false);
+    nvrhi::BufferDesc bufferDesc = {};
+    bufferDesc.byteSize = sizeof(TrainingSampleInformed) * 100000;
+    bufferDesc.structStride = sizeof(TrainingSampleInformed);
+    bufferDesc.debugName = "TrainingReadBuffer";
+    bufferDesc.canHaveTypedViews = true;
+    bufferDesc.canHaveUAVs = false;
+    bufferDesc.initialState = nvrhi::ResourceStates::CopyDest;
+    bufferDesc.canHaveRawViews = false;
+    bufferDesc.keepInitialState = true;
+    bufferDesc.cpuAccess = nvrhi::CpuAccessMode::Read;
+    m_pathTracerResources.trainingReadBuffer = m_device->createBuffer(bufferDesc);
+
+    nvrhi::BufferDesc bufferDesc1 = {};
+    bufferDesc1.byteSize = sizeof(uint32_t);
+    bufferDesc1.structStride = sizeof(uint32_t);
+    bufferDesc1.debugName = "TrainingCounterReadBuffer";
+    bufferDesc1.canHaveTypedViews = true;
+    bufferDesc1.canHaveUAVs = false;
+    bufferDesc1.initialState = nvrhi::ResourceStates::CopyDest;
+    bufferDesc1.canHaveRawViews = false;
+    bufferDesc1.keepInitialState = true;
+    bufferDesc1.cpuAccess = nvrhi::CpuAccessMode::Read;
+    m_pathTracerResources.trainingCounterReadBuffer = m_device->createBuffer(bufferDesc1);
+
 }
 
 void ResourceManager::CreateScreenResolutionTextures()

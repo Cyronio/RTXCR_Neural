@@ -55,6 +55,15 @@ public:
         nvrhi::BufferHandle  globalArgs;
         nvrhi::BufferHandle  lightConstantsBuffer;
         nvrhi::BufferHandle  instanceMorphTargetMetaDataBuffer;
+
+        //new: data capture path
+        nvrhi::BufferHandle trainingBuffer;
+        nvrhi::BufferHandle trainingCounterBuffer;
+
+        nvrhi::BufferHandle trainingReadBuffer;
+        nvrhi::BufferHandle trainingCounterReadBuffer;
+
+
         nvrhi::TextureHandle pathTracerOutputTexture;
         nvrhi::TextureHandle pathTracerOutputTextureDlssOutput;
         nvrhi::TextureHandle postProcessingTexture;
