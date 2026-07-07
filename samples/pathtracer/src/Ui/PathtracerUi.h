@@ -197,7 +197,8 @@ struct UIData
     bool                    collectTrainingData = false;
     NetworkArchitecture     network = NetworkArchitecture::Small;
     const char* const       networkSettings = "31->64->64->3\0"
-                                                "31->128->128->128->3\0";
+                                                "31->128->128->128->3\0"
+                                                    "31->64->3\0";
     bool                    heatMap = false;
     SssScatteringColorPreset sssPreset = SssScatteringColorPreset::Custom;
     const char* const       sssPresetStrings = "Custom\0"

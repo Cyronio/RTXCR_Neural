@@ -239,7 +239,7 @@ void PathTracingPass::Dispatch(
             //file << "SUCCESS!" << std::endl;
             //file << "SampleCount = " << sample_count << std::endl;
             if (sample_count > 0) {
-                std::ofstream file("sss_dataInformed8SamplesNeo2.csv", std::ios_base::app);
+                std::ofstream file("sss_dataInformed8SamplesNeo0707.csv", std::ios_base::app);
                 
                 for (uint32_t i = 0; i < (sample_count > 100000 ? 100000 : sample_count); i++) {
                     file <<

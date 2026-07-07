@@ -173,5 +173,6 @@ enum class NetworkArchitecture : uint32_t
 {
     Small = 0,
     Big = 1,
+    Tiny = 2,
 };
 
