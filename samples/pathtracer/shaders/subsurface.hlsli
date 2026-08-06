@@ -1010,6 +1010,11 @@ float3 evalSingleScatteringTransmission(
             if (!g_Global.enableNeuralRendering)
             {
                 radiance += scatteringThroughput / g_Global.sssTransmissionPerBsdfScatteringSampleCount;
+                
+                if (!g_Global.collectTrainingData)
+                {
+                    return radiance /= g_Global.sssTransmissionBsdfSampleCount;
+                }
             }
             else if (g_Global.enableNeuralRendering && g_Global.heatMap)
             {
