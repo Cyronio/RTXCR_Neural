@@ -937,6 +937,8 @@ void PathtracerUI::buildUI(void)
             updateAccum |= ImGui::SliderFloat("Max Sample Radius", &m_ui.maxSampleRadius, 0.0f, 64.0f);
 
             updateAccum |= ImGui::Checkbox("Enable SSS Transmission", &m_ui.enableSssTransmission);
+
+            //Neural Rendering
             updateAccum |= ImGui::Checkbox("Enable Neural Rendering", & m_ui.enableNeuralRendering);
             if (m_ui.enableNeuralRendering) {
                 updateAccum |= ImGui::Combo("Network Architecture", (int*)&m_ui.network, m_ui.networkSettings);

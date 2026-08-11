@@ -106,9 +106,9 @@ struct MorphTargetConstants
     float pad0;
 };
 
-//data capture path
+//Neural Rendering
 
-//naive Feature Set
+//naive feature set (early experiment)
 struct TrainingSample {
     //input data
     float3 diffuseAlbedo;
@@ -169,6 +169,7 @@ struct TrainingSampleInformed {
     float radiance_b;
 };
 
+//Network architectures
 enum class NetworkArchitecture : uint32_t
 {
     Small = 0,

@@ -56,10 +56,9 @@ public:
         nvrhi::BufferHandle  lightConstantsBuffer;
         nvrhi::BufferHandle  instanceMorphTargetMetaDataBuffer;
 
-        //new: data capture path
+        //Neural Rendering
         nvrhi::BufferHandle trainingBuffer;
         nvrhi::BufferHandle trainingCounterBuffer;
-
         nvrhi::BufferHandle trainingReadBuffer;
         nvrhi::BufferHandle trainingCounterReadBuffer;
 

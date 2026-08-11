@@ -63,8 +63,8 @@ void PathTracingPass::createRayTracingBindingLayout()
         nvrhi::BindingLayoutItem::Texture_UAV(0), // path tracer output
         nvrhi::BindingLayoutItem::TypedBuffer_UAV(RTXCR_NVAPI_SHADER_EXT_SLOT), // for nvidia extensions //CM: == slot 10
 
-        //new: data capture path
-        nvrhi::BindingLayoutItem::StructuredBuffer_UAV(6), //presumably free slots
+        //Neural Rendering
+        nvrhi::BindingLayoutItem::StructuredBuffer_UAV(6),
         nvrhi::BindingLayoutItem::StructuredBuffer_UAV(7)
     };
 
@@ -203,6 +203,7 @@ void PathTracingPass::Dispatch(
             nvrhi::BindingSetItem::Texture_UAV(0, renderTargets.pathTracerOutputTexture),
             nvrhi::BindingSetItem::TypedBuffer_UAV(RTXCR_NVAPI_SHADER_EXT_SLOT, nullptr), // for nvidia extensions
 
+            //Neural Rendering
             nvrhi::BindingSetItem::StructuredBuffer_UAV(6, renderTargets.trainingBuffer),
             nvrhi::BindingSetItem::StructuredBuffer_UAV(7, renderTargets.trainingCounterBuffer),
         };
@@ -212,35 +213,21 @@ void PathTracingPass::Dispatch(
         m_renderSize = renderSize;
     }
 
-    //uint32_t zero = 0;
-    //commandList->writeBuffer(renderTargets.trainingCounterBuffer, &zero, sizeof(uint32_t));
-
     ++m_accumulatedFrameCount;
     if (IsAccumulationReset())
     {
         m_accumulatedFrameCount = 1;
     }
-
-    //if (TRAINING && !DATA_WRITTEN && m_accumulatedFrameCount > 250 && m_accumulatedFrameCount < 300) {
-    if (m_ui.collectTrainingData) {// && !DATA_WRITTEN) {
-
-        std::cout << "HUHU\n\n";
+    //Neural Rendering: Data Collection
+    if (m_ui.collectTrainingData) {
         commandList->copyBuffer(renderTargets.trainingReadBuffer, 0, renderTargets.trainingBuffer, 0, sizeof(TrainingSampleInformed)*100000);
         commandList->copyBuffer(renderTargets.trainingCounterReadBuffer, 0, renderTargets.trainingCounterBuffer, 0, sizeof(uint32_t));
-        //new: data capture path
         uint32_t* counter = (uint32_t*)m_device->mapBuffer(renderTargets.trainingCounterReadBuffer, nvrhi::CpuAccessMode::Read);
         TrainingSampleInformed* sample = (TrainingSampleInformed*)m_device->mapBuffer(renderTargets.trainingReadBuffer, nvrhi::CpuAccessMode::Read);
-        //std::ofstream file("sss_dataInformed.csv", std::ios_base::app);
-        //file << "diffuseAlbedo.r, diffuseAlbedo.g, diffuseAlbedo.b, specularF0.r, specularF0.g, specularF0.b, roughness, transmissionColor.r, transmissionColor.g, transmissionColor.b, scatteringColor.r, scatteringColor.g, scatteringColor.b, scale, anisotropy, shadingNormal.x, shadingNormal.y, shadingNormal.z, geometryNormal.x, geometryNormal.y, geometryNormal.z, viewVector.x, viewVector.y, viewVector.z, hitPos.x, hitPos.y, hitPos.z, maxRadius, radiance.r, radiance.g, radiance.b" << std::endl;
-        //file.close();
         if (counter && sample) {
             uint32_t sample_count = counter[0];
-            
-            //file << "SUCCESS!" << std::endl;
-            //file << "SampleCount = " << sample_count << std::endl;
             if (sample_count > 0) {
-                std::ofstream file("sss_dataInformed8SamplesNeo0707.csv", std::ios_base::app);
-                
+                std::ofstream file("sss_data.csv", std::ios_base::app);               
                 for (uint32_t i = 0; i < (sample_count > 100000 ? 100000 : sample_count); i++) {
                     file <<
                         sample[i].thickness << "," <<
@@ -279,14 +266,10 @@ void PathTracingPass::Dispatch(
                         sample[i].radiance_g << "," <<
                         sample[i].radiance_b << 
                         std::endl;
-
-
                 }
                 m_ui.collectTrainingData = false;
                 file.close();
-            }
-            
-            
+            }          
             m_device->unmapBuffer(renderTargets.trainingReadBuffer);
             m_device->unmapBuffer(renderTargets.trainingCounterReadBuffer);
         }

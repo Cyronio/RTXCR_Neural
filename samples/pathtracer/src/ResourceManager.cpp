@@ -45,12 +45,12 @@ void ResourceManager::CreateBuffers()
     m_pathTracerResources.lightConstantsBuffer = m_device->createBuffer(nvrhi::utils::CreateVolatileConstantBufferDesc(
         sizeof(LightingConstants), "LightingConstants", donut::engine::c_MaxRenderPassConstantBufferVersions));
 
-    //new: data capture path
+    //Neural Rendering
+    //Training buffer creation
     m_pathTracerResources.trainingBuffer = createBuffer(sizeof(TrainingSampleInformed) * 100000, sizeof(TrainingSampleInformed), "TrainingBuffer", true, false);
     m_pathTracerResources.trainingCounterBuffer = createBuffer(sizeof(uint32_t), sizeof(uint32_t), "TrainingCounterBuffer", true, false);
 
-    
-    //m_pathTracerResources.trainingReadBuffer = createBuffer(sizeof(TrainingSample) * 100000, sizeof(TrainingSample), "TrainingReadBuffer", false, false);
+    //Readback buffer creation -> cpuAccess = Read
     nvrhi::BufferDesc bufferDesc = {};
     bufferDesc.byteSize = sizeof(TrainingSampleInformed) * 100000;
     bufferDesc.structStride = sizeof(TrainingSampleInformed);
