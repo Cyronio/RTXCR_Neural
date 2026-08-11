@@ -349,8 +349,8 @@ float3 EvaluateNeuralReduced(float features[INPUT_COUNT_REDUCED])
 //heatmap: implementation into pathtracing pass missing
 float3 heatMap(float difference)
 {  
-    float error = difference / 0.0000005f;
-    error = saturate(error);
+    float error = difference / 0.0000005f; //to be adjusted
+    error = saturate(error); //to be reviewed
     if (error < 0.33f)
     {
         return lerp(float3(0.0f, 0.0f, 1.0f), float3(0.0f, 1.0f, 0.0f), error / 0.33f);
@@ -401,7 +401,6 @@ float3 evalSingleScatteringTransmission(
         tsi.albedo_g = sssMaterialCoeffcients.albedo.g;
         tsi.albedo_b = sssMaterialCoeffcients.albedo.b;
         tsi.anisotropy_g = subsurfaceMaterialData.g;
-        //tsi.scale = subsurfaceMaterialData.scale; //auskommentiert um Platz für boundaryVisibleLight(?) zu machen -> scale konstant
     
         float3 transmissionColor = subsurfaceMaterialData.transmissionColor;
         float3 scatteringColor = subsurfaceMaterialData.scatteringColor;
@@ -526,7 +525,7 @@ float3 evalSingleScatteringTransmission(
                     const float3 lightVisibility = castShadowRay(SceneBVH, backPosition, vectorToLight, lightDistance, g_Global.enableBackFaceCull);
                     
                     tsi.boundaryVisibilityLuminance = (lightVisibility.x + lightVisibility.y + lightVisibility.z) / 3.0f;
-                    tsi.scale = (any(lightVisibility > 0.0f) ? 1.0f : 0.0f); //eigtl: boundaryLightValid
+                    tsi.boundaryLightValid = (any(lightVisibility > 0.0f) ? 1.0f : 0.0f);
                     
 
                     if (any(lightVisibility > 0.0f))
@@ -698,7 +697,7 @@ float3 evalSingleScatteringTransmission(
         //Neural render path
         if (g_Global.enableNeuralRendering)
         {
-            float features[31] = { tsi.thickness, tsi.log_thickness, tsi.cosShadeNormalFront, tsi.cosGeoNormalFront, tsi.cosShadeNormalBack, tsi.cosGeoNormalBack, tsi.anisotropy_g, tsi.sigma_t_r_thickness, tsi.sigma_t_g_thickness, tsi.sigma_t_b_thickness, tsi.albedo_r, tsi.albedo_g, tsi.albedo_b, tsi.sigma_t_r, tsi.sigma_t_g, tsi.sigma_t_b, tsi.sigma_s_r, tsi.sigma_s_g, tsi.sigma_s_b, tsi.refRayDir_x, tsi.refRayDir_y, tsi.refRayDir_z, tsi.FrontBackShadeNormal, tsi.FrontBackGeoNormal, tsi.BackShadingBoundary, tsi.boundaryLightLuminance, tsi.logLuminance, tsi.boundaryVisibilityLuminance, tsi.scale, tsi.luminanceTransmission, tsi.luminanceScattering };
+            float features[31] = { tsi.thickness, tsi.log_thickness, tsi.cosShadeNormalFront, tsi.cosGeoNormalFront, tsi.cosShadeNormalBack, tsi.cosGeoNormalBack, tsi.anisotropy_g, tsi.sigma_t_r_thickness, tsi.sigma_t_g_thickness, tsi.sigma_t_b_thickness, tsi.albedo_r, tsi.albedo_g, tsi.albedo_b, tsi.sigma_t_r, tsi.sigma_t_g, tsi.sigma_t_b, tsi.sigma_s_r, tsi.sigma_s_g, tsi.sigma_s_b, tsi.refRayDir_x, tsi.refRayDir_y, tsi.refRayDir_z, tsi.FrontBackShadeNormal, tsi.FrontBackGeoNormal, tsi.BackShadingBoundary, tsi.boundaryLightLuminance, tsi.logLuminance, tsi.boundaryVisibilityLuminance, tsi.boundaryLightValid, tsi.luminanceTransmission, tsi.luminanceScattering };
         
             //medium-sized network
             if (g_Global.networkArchitecture == NetworkArchitecture::Small)

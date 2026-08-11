@@ -137,7 +137,6 @@ struct TrainingSampleInformed {
     float cosShadeNormalBack;
     float cosGeoNormalBack;
     float anisotropy_g;
-    //bool boundaryLightValid;
     float sigma_t_r_thickness;
     float sigma_t_g_thickness;
     float sigma_t_b_thickness;
@@ -159,7 +158,7 @@ struct TrainingSampleInformed {
     float boundaryLightLuminance;
     float logLuminance;
     float boundaryVisibilityLuminance;
-    float scale;
+    float boundaryLightValid;
     float luminanceTransmission;
     float luminanceScattering;
 

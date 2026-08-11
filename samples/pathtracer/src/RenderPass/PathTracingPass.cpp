@@ -237,7 +237,6 @@ void PathTracingPass::Dispatch(
                         sample[i].cosShadeNormalBack << "," <<
                         sample[i].cosGeoNormalBack << "," <<
                         sample[i].anisotropy_g << "," <<
-                        //sample[i].boundaryLightValid << "," <<
                         sample[i].sigma_t_r_thickness << "," <<
                         sample[i].sigma_t_g_thickness << "," <<
                         sample[i].sigma_t_b_thickness << "," <<
@@ -259,7 +258,7 @@ void PathTracingPass::Dispatch(
                         sample[i].boundaryLightLuminance << "," <<
                         sample[i].logLuminance << "," <<
                         sample[i].boundaryVisibilityLuminance << "," <<
-                        sample[i].scale << "," <<
+                        sample[i].boundaryLightValid << "," <<
                         sample[i].luminanceTransmission << "," <<
                         sample[i].luminanceScattering << "," <<
                         sample[i].radiance_r << "," <<
