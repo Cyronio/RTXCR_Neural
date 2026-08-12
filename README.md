@@ -1,8 +1,8 @@
 # Neural Rendering for Subsurface Scattering
 
-This project is part of a Bachelor thesis in Computer Science at the University of Vienna.
-It aims at approximating the transmission part of a subsurface scattering solution by neural networks.
-It is based on the NVIDIA RTX Character Rendering SDK: https://github.com/NVIDIA-RTX/RTXCR. See below for compiling instructions and the original license.
+This project is part of a Bachelor's thesis in Computer Science at the University of Vienna.
+It aims to approximate the transmission part of a subsurface scattering solution using neural networks.
+The project is based on NVIDIA's RTX Character Rendering SDK: https://github.com/NVIDIA-RTX/RTXCR. See below for build instructions and the original license.
 
 # RTX Character Rendering
 
