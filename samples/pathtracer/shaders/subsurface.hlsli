@@ -952,7 +952,7 @@ float3 evaluateSubsurfaceNEE(
                 subsurfaceInteraction,
                 rngState);
         }
-        
+        /*
         //heatmap radiance implementation in pathtracing pass missing
         if (g_Global.enableSssTransmission && g_Global.enableNeuralRendering && g_Global.heatMap)
         {
@@ -969,7 +969,7 @@ float3 evaluateSubsurfaceNEE(
                 subsurfaceInteraction,
                 rngState);
         }
-
+        */
         radiance *= g_Global.sssWeight;
 
         if (g_Global.enableSssMicrofacet)
