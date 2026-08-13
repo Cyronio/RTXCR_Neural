@@ -5,10 +5,11 @@ It aims to approximate the transmission part of a subsurface scattering solution
 The project is based on NVIDIA's RTX Character Rendering SDK: https://github.com/NVIDIA-RTX/RTXCR. See below for build instructions and the original license.
 
 This software contains source code provided by NVIDIA Corporation.
+The NVIDIA source code is subject to the NVIDIA RTX SDK License included in License.txt.
+
+Modifications and original code developed as part of this project are subject to their respective applicable terms and are not licensed under an open-source license that would impose additional requirements on NVIDIA's code.
 
 # RTX Character Rendering
-
-![banner](docs/figures/Claire_Demo.png)
 
 ## Introduction
 
