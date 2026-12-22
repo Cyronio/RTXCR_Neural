@@ -21,6 +21,8 @@ Two different feature sets were tested, the first with 31 input features and a s
 
 The networks were trained on the input and output of the analytic rendering solutions that were stored in a training sample struct, copied onto buffers and written into csv files. These files then were used in Jupyter Notebook to train the different networks using PyTorch. The Python code was subsequently recreated in HLSL to inform the inference for the neural render path (see the reference images below).
 
+![Weights as PyTorch tensors within Jupyter Notebook.](./images/Weights_Python.png)
+
 User Interface was extended to provide the ability to change the rendering mode on the run, between neural and analytic as well as between different network architectures.
 
 ## Results
