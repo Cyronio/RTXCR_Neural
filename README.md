@@ -61,7 +61,7 @@ For evaluation, the different network architectures have been compared against t
 
 | ![Eval3](./images/Eval_3.png) |
 |:--:|
-| esults showing the average peak signal-to-noise ratio (standard deviation as error bars) of sample screenshots against an averaged reference image in dB. The reference depicts a detail with high transmission part. |
+| Results showing the average peak signal-to-noise ratio (standard deviation as error bars) of sample screenshots against an averaged reference image in dB. The reference depicts a detail with high transmission part. |
 
 While a larger network was able to reproduce the analytic solution adequately, even on a comparably small training data set, its performance was poor, effectively running only at half the speed. A medium-sized network benefited substantially from an increase of the training data size, which resulted in a stable and faithful substitution of the analytic
 solution with a 10 % reduction in rendering time. The combination of a reduced feature set, a correspondingly smaller neuron count per layer and a large training data size resulted in a good outcome as well. While its image quality proved less stable and accurate than that of the medium-sized network, it was still sufficiently accurate while reducing the rendering time by more than 20 %. Even in the case of only two scattering samples, the reduced network ran faster than the analytic solution and achieved temporary even better performance results in the case of only one scattering sample. This, while approximating the visual outcome of the renderings with a higher scattering sample count.
