@@ -9,6 +9,9 @@ The NVIDIA source code is subject to the NVIDIA RTX SDK License included in Lice
 
 Modifications and original code developed as part of this project are subject to their respective applicable terms and are not licensed under an open-source license that would impose additional requirements on NVIDIA's code.
 
+You can find the thesis here: https://entertain.univie.ac.at/~hlavacs/theses/2026_Bachelor_Thesis_Miksch_Cyrill.pdf .
+And you can find a presentation of this work at the Meeting C++ Student Showcase on YouTube: https://www.youtube.com/watch?v=vx19RBPdnt8 .
+
 # RTX Character Rendering
 
 ## Introduction
