@@ -23,9 +23,29 @@ The networks were trained on the input and output of the analytic rendering solu
 
 | ![WeightsPython](./images/Weights_Python.png) |
 |:--:|
-| *Weights as PyTorch tensors within Jupyter Notebook.* |
+| *Weights as PyTorch tensors within Jupyter Notebook* |
+
+| ![WeightsHLSL](./images/Weights_HLSL.png) |
+|:--:|
+| *Weights in HLSL code within the shader* |
+
+| ![NNPython](./images/NN_Python.png) |
+|:--:|
+| *Neural Network architecture in Python using PyTorch* |
+
+| ![NNHLSL](./images/NN_HLSL.png) |
+|:--:|
+| *Inference in HLSL inside the shader* |
 
 User Interface was extended to provide the ability to change the rendering mode on the run, between neural and analytic as well as between different network architectures.
+
+| ![UINeural](./images/UI_Neural.png) |
+|:--:|
+| *User Interface integration of neural rendering functionality* |
+
+| ![UI](./images/UI.png) |
+|:--:|
+| *Character Renderer with User Interface* |
 
 ## Results
 
