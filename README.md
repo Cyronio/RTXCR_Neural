@@ -9,8 +9,28 @@ The NVIDIA source code is subject to the NVIDIA RTX SDK License included in Lice
 
 Modifications and original code developed as part of this project are subject to their respective applicable terms and are not licensed under an open-source license that would impose additional requirements on NVIDIA's code.
 
-You can find the thesis here: https://entertain.univie.ac.at/~hlavacs/theses/2026_Bachelor_Thesis_Miksch_Cyrill.pdf .
-And you can find a presentation of this work at the Meeting C++ Student Showcase on YouTube: https://www.youtube.com/watch?v=vx19RBPdnt8 .
+You can find the thesis here: https://entertain.univie.ac.at/~hlavacs/theses/2026_Bachelor_Thesis_Miksch_Cyrill.pdf.
+And you can find a presentation of this work at the Meeting C++ Student Showcase on YouTube: https://www.youtube.com/watch?v=vx19RBPdnt8.
+
+## Overview
+
+The project involved designing suitable feature sets and integrating a data collection path into the C++/HLSL code base. Neural networks were trained with Python and PyTorch.
+After training the networks, an inference path was written in HLSL. Subsequently, user interface elements were added to interactively compare the different solutions.
+
+Two different feature sets were tested, the first with 31 input features and a second one with 19 input features, that tried to reduce redundant information. Several neural network architectures were tried and compared to one another. All networks were fully-connected feed-forward networks (multi-layered perceptrons) and used a ReLU activation function on their hidden layers.
+
+The networks were trained on the input and output of the analytic rendering solutions that were stored in a training sample struct, copied onto buffers and written into csv files. These files then were used in Jupyter Notebook to train the different networks using PyTorch. The Python code was subsequently recreated in HLSL to inform the inference for the neural render path (see the reference images below).
+
+User Interface was extended to provide the ability to change the rendering mode on the run, between neural and analytic as well as between different network architectures.
+
+## Results
+
+For evaluation, the different network architectures have been compared against the analytic solution of the character renderer that served as ground truth. The evaluation considered rendering time, visual accuracy and visual stability. The render speed was measured in milliseconds per frame. For visual accuracy the peak signal-to-noise ratio (PSNR) was used as metric. The stability of the visuals was tested qualitatively by examining the rendered images over time for the occurrence of visual artifacts.
+
+
+
+While a larger network was able to reproduce the analytic solution adequately, even on a comparably small training data set, its performance was poor, effectively running only at half the speed. A medium-sized network benefited substantially from an increase of the training data size, which resulted in a stable and faithful substitution of the analytic
+solution with a 10 % reduction in rendering time. The combination of a reduced feature set, a correspondingly smaller neuron count per layer and a large training data size resulted in a good outcome as well. While its image quality proved less stable and accurate than that of the medium-sized network, it was still sufficiently accurate while reducing the rendering time by more than 20 %. Even in the case of only two scattering samples, the reduced network ran faster than the analytic solution and achieved temporary even better performance results in the case of only one scattering sample. This, while approximating the visual outcome of the renderings with a higher scattering sample count.
 
 # RTX Character Rendering
 
