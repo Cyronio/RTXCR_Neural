@@ -12,6 +12,10 @@ Modifications and original code developed as part of this project are subject to
 You can find the thesis here: https://entertain.univie.ac.at/~hlavacs/theses/2026_Bachelor_Thesis_Miksch_Cyrill.pdf.
 And you can find a presentation of this work at the Meeting C++ Student Showcase on YouTube: https://www.youtube.com/watch?v=vx19RBPdnt8.
 
+| ![UI](./images/UI.png) |
+|:--:|
+| Character Renderer with Extended User Interface |
+
 ## Overview
 
 The project involved designing suitable feature sets and integrating a data collection path into the C++/HLSL code base. Neural networks were trained with Python and PyTorch.
@@ -23,35 +27,41 @@ The networks were trained on the input and output of the analytic rendering solu
 
 | ![WeightsPython](./images/Weights_Python.png) |
 |:--:|
-| *Weights as PyTorch tensors within Jupyter Notebook* |
+| Weights as PyTorch tensors within Jupyter Notebook |
 
 | ![WeightsHLSL](./images/Weights_HLSL.png) |
 |:--:|
-| *Weights in HLSL code within the shader* |
+| Weights in HLSL code within the shader |
 
 | ![NNPython](./images/NN_Python.png) |
 |:--:|
-| *Neural Network architecture in Python using PyTorch* |
+| Neural Network architecture in Python using PyTorch |
 
 | ![NNHLSL](./images/NN_HLSL.png) |
 |:--:|
-| *Inference in HLSL inside the shader* |
+| Inference in HLSL inside the shader |
 
 User Interface was extended to provide the ability to change the rendering mode on the run, between neural and analytic as well as between different network architectures.
 
 | ![UINeural](./images/UI_Neural.png) |
 |:--:|
-| *User Interface integration of neural rendering functionality* |
-
-| ![UI](./images/UI.png) |
-|:--:|
-| *Character Renderer with User Interface* |
+| User Interface integration of neural rendering functionality |
 
 ## Results
 
 For evaluation, the different network architectures have been compared against the analytic solution of the character renderer that served as ground truth. The evaluation considered rendering time, visual accuracy and visual stability. The render speed was measured in milliseconds per frame. For visual accuracy the peak signal-to-noise ratio (PSNR) was used as metric. The stability of the visuals was tested qualitatively by examining the rendered images over time for the occurrence of visual artifacts.
 
+| ![Eval1](./images/Eval_1.png) |
+|:--:|
+| Test results for eight scattering samples per BSDF sample. The captions list average rendering time (mean ± standard deviation) in milliseconds per frame, the number of samples used for training and the architecture in terms of neurons per layer. Error images are shown below. |
 
+| ![Eval2](./images/Eval_2.png) |
+|:--:|
+| Results showing the average rendering time (mean ± standard deviation) in milliseconds per frame in relation to the scattering sample count. Bold green indicates that the neural model is faster than the analytic solution, while light green indicates that the standard deviation ranges are overlapping. |
+
+| ![Eval3](./images/Eval_3.png) |
+|:--:|
+| esults showing the average peak signal-to-noise ratio (standard deviation as error bars) of sample screenshots against an averaged reference image in dB. The reference depicts a detail with high transmission part. |
 
 While a larger network was able to reproduce the analytic solution adequately, even on a comparably small training data set, its performance was poor, effectively running only at half the speed. A medium-sized network benefited substantially from an increase of the training data size, which resulted in a stable and faithful substitution of the analytic
 solution with a 10 % reduction in rendering time. The combination of a reduced feature set, a correspondingly smaller neuron count per layer and a large training data size resulted in a good outcome as well. While its image quality proved less stable and accurate than that of the medium-sized network, it was still sufficiently accurate while reducing the rendering time by more than 20 %. Even in the case of only two scattering samples, the reduced network ran faster than the analytic solution and achieved temporary even better performance results in the case of only one scattering sample. This, while approximating the visual outcome of the renderings with a higher scattering sample count.
